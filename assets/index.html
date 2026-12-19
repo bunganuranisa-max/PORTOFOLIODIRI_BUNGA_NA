@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portofolio</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffc8ce;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-nav {
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            background-color: #fff5f6;
+            padding: 8px 20px;
+            border-radius: 20px;
+            width: fit-content;
+            margin: 15px auto 10px auto;
+            font-size: 13px;
+            color: #c98a93;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .menu-nav a {
+            text-decoration: none;
+            color: #c98a93;
+            margin: 0 6px;
+            font-weight: bold;
+        }
+
+        .menu-nav a:hover {
+            color: #8b3a3a;
+        }
+
+        .bagian-pink {
+            width: 100%;
+            padding: 8px 20px;
+            box-sizing: border-box;
+            scroll-margin-top: 70px;
+        }
+
+            .isi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .sub-judul {
+            color: #fffde7;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .nama-utama {
+            color: #fffde7;
+            font-size: 42px;
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.15;
+            margin: 6px 0 12px 0;
+        }
+
+        .role-teks {
+            color: #fffde7;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 12px px;
+        }
+
+        .deskripsi-diri {
+            color: #fffde7;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 420px;
+            margin: 0;
+        }
+
+        .bingkai-foto {
+            background-color: #fffde7;
+            padding: 16px;
+            flex-shrink: 0;
+        }
+
+        .bingkai-foto img {
+            width: 170px;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .kontak-baris {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 45px;
+            font-size: 12px;
+            color: #e89aa4;
+        }
+
+        .baris-skill {
+            display: flex;
+            gap: 25px;
+        }
+
+        .kotak-krem {
+            background-color: #fffde7;
+            border-radius: 30px;
+            padding: 40px 25px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .judul-pink {
+            color: #f4a6b2;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .teks-skill {
+            color: #6d3b47;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 230px;
+            margin: 0 auto;
+        }
+
+        .grid-skill {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px 22px;
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        .logo-skill {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .wadah-sertif {
+            background-color: #fffde7;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .daftar-sertif {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .item-sertif {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .gambar-sertif {
+            width: 155px;
+            height: 110px;
+            object-fit: cover;
+            background-color: #ffffff;
+            box-shadow: 10px 10px 0px #ffc8ce;
+        }
+
+        .label-sertif {
+            background-color: #f8d2d7;
+            color: #6d3b47;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .daftar-proyek {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .kartu-proyek {
+            background-color: #fffde7;
+            border-radius: 25px;
+            padding: 20px;
+            width: 240px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .gambar-proyek {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .judul-proyek {
+            color: #4a232b;
+            font-size: 16px;
+            font-weight: bold;
+            font-style: italic;
+            margin: 0 0 8px 0;
+        }
+
+        .deskripsi-proyek {
+            color: #6d3b47;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .isi-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .deskripsi-diri {
+                margin: 0 auto;
+            }
+
+            .baris-skill {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="menu-nav">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#projects">Projects</a>
+        </nav>
+
+    <section id="about" class="bagian-pink">
+        <div class="isi-header">
+            <div class="teks-header">
+                <p class="sub-judul">My Portofolio</p>
+                <h1 class="nama-utama">Bunga Nur<br>Anisa</h1>
+                <p class="role-teks">Web Developer</p>
+                <p class="deskripsi-diri">
+                    Siswa PPLG yang tertarik pada teknologi, pemrograman, dan desain.senang belajar hal baru dan terus mengembangkan diri.
+                </p>
+            </div>
+
+            <div class="bingkai-foto">
+                <img src="BG MERAH.jpeg" alt="Foto aku">
+            </div>
+        </div>
+
+        <div class="kontak-baris">
+            <span>No HP: 083819957743</span>
+            <span>Email: bunganuranisa@smkwikrama.sch.id</span>
+            <span>Instagram: @bunganrs4a</span>
+        </div>
+    </section>
+
+
+    
+        <section id="skills" class="bagian-pink">
+        <div class="baris-skill">
+            <div class="kotak-krem">
+                <h2 class="judul-pink">Soft Skills</h2>
+                <p class="teks-skill">
+                    Saya mampu bersikap disiplin dan mengatur waktu dengan baik agar tugas dapat diselesaikan tepat waktu.
+                </p>
+            </div>
+
+            <div class="kotak-krem">
+                <h2 class="judul-pink">Hard SKills</h2>
+                <div class="grid-skill">
+                    <img src="html5 (1).png" alt="HTML5" class="logo-skill">
+                    <img src="Visual_Studio_Code_1.35_icon.svg.webp" alt="CSS" class="logo-skill">
+                    <img src="js.png" alt="JS" class="logo-skill">
+                    <img src="figma (2) (1).png" alt="figma" class="logo-skill">
+                    <img src="canva-logo-png-svg.png" alt="canva" class="logo-skill">
+                </div>
+            </div>
+        </div>
+        </section>
+
+
+        <section id="certificates" class="bagian-pink">
+        <div class="wadah-sertif">
+            <h2 class="judul-pink">Certificates</h2>
+
+            <div class="daftar-sertif">
+                <div class="item-sertif">
+                    <img src="Screenshot 2026-12-18 151615.png" alt="Revou" class="gambar-sertif">
+                    <span class="label-sertif">Revou</span>
+                </div>
+
+                <div class="item-sertif">
+                    <img src="sertifikat 2.jpg" alt="Code.org Minecraft" class="gambar-sertif">
+                    <span class="label-sertif">Code.org Minecraft</span>
+                </div>
+
+                <div class="item-sertif">
+                    <img src="Screenshot 2026-12-18 192933.png" alt="HP Life: Berpikir Kritis" class="gambar-sertif">
+                    <span class="label-sertif">HP Life: Berpikir Kritis</span>
+                </div>
+
+                <div class="item-sertif">
+                    <img src="Screenshot 2026-12-18 193055.png" alt="Komdigi: HAKI" class="gambar-sertif">
+                    <span class="label-sertif">Komdigi: HAKI</span>
+                </div>
+            </div>
+        </div>
+        </section>
+
+
+
+        <section id="projects" class="bagian-pink">
+        <div class="daftar-proyek">
+            <div class="kartu-proyek">
+                <img src="Screenshot 2026-12-18 153027.png" alt="login page" class="gambar-proyek">
+                <h3 class="judul-proyek">Login Page</h3>
+                <p class="deskripsi-proyek">
+                    Desain UI halaman Welcome dan Sign Up bertema floral minimalis dengan palet warna pink yang lembut.
+                </p>
+            </div>
+
+            <div class="kartu-proyek">
+                <img src="Screenshot 2026-12-18 153441.png" alt="PresensiQ app" class="gambar-proyek">
+                <h3 class="judul-proyek">PresensiQ app</h3>
+                <p class="deskripsi-proyek">
+                    Aplikasi absensi berbasis digital.
+                </p>
+            </div>
+
+            <div class="kartu-proyek">
+                <img src="Screenshot 2026-12-18 153701.png" alt="Login page Your ToDo List" class="gambar-proyek">
+                <h3 class="judul-proyek">Login Page</h3>
+                <p class="deskripsi-proyek">
+                    Konsep antarmuka Sign-Up 'Your ToDo List'  menggabungkan formulir pendaftaran sederhana dengan ilustrasi produktivitas. 
+                </p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
